@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>SEINFO - Semana de Sistemas de Informação</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="container identidade">
+            <img src="logosi.jpg" alt="Logo da SEINFO">
+            <div>
+                <h1>SEINFO</h1>
+                <p>Semana de Sistemas de Informação - IFCE Campus Crato</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section>
+            <h2>Sobre o Evento</h2>
+            <p>Integração da comunidade acadêmica ao mercado de tecnologia com trocas de experiências e aprendizado prático.</p>
+            <p><strong>Datas:</strong> 11/11/2026 – 13/11/2026 | <strong>Local:</strong> IF do cratinho de açucar</p>
+        </section>
+
+        <section>
+            <div class="filtros">
+                <input type="text" id="caixa-pesquisa" placeholder="Pesquisar evento pelo nome...">
+                <select id="filtro-categoria">
+                    <option value="todos">Todas as Categorias</option>
+                    <option value="Segurança">Segurança</option>
+                    <option value="Programação">Programação</option>
+                    <option value="Carreira & Mercado">Carreira & Mercado</option>
+                    <option value="Inteligência Artificial">Inteligência Artificial</option>
+                </select>
+            </div>
+
+            <h2>Programação</h2>
+            <div id="lista-eventos" class="lista-eventos"></div>
+        </section>
+    </main>
+
+
+    <div id="janela-flutuante" class="janela-fundo escondido">
+        <div class="caixa-janela">
+            <span class="botao-fechar" onclick="fecharJanela()">&times;</span>
+            
+
+            <div id="tela-detalhes" class="escondido">
+                <h2 id="texto-titulo"></h2>
+                <p id="texto-descricao"></p>
+                <p><strong>Data:</strong> <span id="texto-data"></span></p>
+                <p><strong>Horário:</strong> <span id="texto-horario"></span></p>
+                <p><strong>Local:</strong> <span id="texto-local"></span></p>
+                <p><strong>Vagas Disponíveis:</strong> <span id="texto-vagas"></span></p>
+                <button id="botao-ir-inscricao" onclick="mostrarFormulario()">Realizar Inscrição</button>
+            </div>
+
+
+            <form id="tela-formulario" class="escondido" onsubmit="enviarInscricaoDireta(event)">
+                <h3>Formulário de Inscrição</h3>
+                <div class="campo">
+                    <label>Nome Completo:</label>
+                    <input type="text" id="campo-nome" required>
+                </div>
+                <div class="campo">
+                    <label>E-mail:</label>
+                    <input type="email" id="campo-email" required>
+                </div>
+                <div class="campo">
+                    <label>Telefone:</label>
+                    <input type="tel" id="campo-telefone" placeholder="(88) 99999-9999" required>
+                </div>
+                <button type="submit">Enviar Inscrição</button>
+            </form>
+
+
+            <div id="tela-sucesso" class="escondido">
+                <div class="mensagem-sucesso">
+                    Inscrição realizada com sucesso!
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const listaEventos = [
+            { id: 1, titulo: "Game Hacking", descricao: "Imersão em segurança.", categoria: "Segurança", data: "13/11", horario: "20:00", local: "Lab 01", vagas: 5 },
+            { id: 2, titulo: "Segurança da Informação", descricao: "Proteção de dados e redes.", categoria: "Segurança", data: "11/11", horario: "19:00", local: "Auditório", vagas: 12 },
+            { id: 3, titulo: "Git e GitHub", descricao: "Controle de versões de código.", categoria: "Programação", data: "12/11", horario: "20:20", local: "Lab 02", vagas: 0 },
+            { id: 4, titulo: "Programação em C", descricao: "Lógica e estruturas de dados.", categoria: "Programação", data: "12/11", horario: "20:20", local: "Lab 03", vagas: 8 },
+            { id: 5, titulo: "A carreira de um engenheiro de software", descricao: "Tendências de mercado e ferramentas de IA.", categoria: "Inteligência Artificial", data: "13/11", horario: "19:00", local: "Online", vagas: 30 }
+        ];
+
+        let eventoEscolhido = null;
+
+        const containerLista = document.getElementById("lista-eventos");
+        const caixaPesquisa = document.getElementById("caixa-pesquisa");
+        const filtroCategoria = document.getElementById("filtro-categoria");
+        const janelaFlutuante = document.getElementById("janela-flutuante");
+        
+        const telaDetalhes = document.getElementById("tela-detalhes");
+        const telaFormulario = document.getElementById("tela-formulario");
+        const telaSucesso = document.getElementById("tela-sucesso");
+
+        function esconderTudoNaJanela() {
+            telaDetalhes.classList.add("escondido");
+            telaFormulario.classList.add("escondido");
+            telaSucesso.classList.add("escondido");
+        }
+
+        function mostrarEventosNaTela(eventosParaMostrar) {
+            containerLista.innerHTML = "";
+            if (eventosParaMostrar.length === 0) {
+                containerLista.innerHTML = "<p>Nenhum evento encontrado.</p>";
+                return;
+            }
+            eventosParaMostrar.forEach(evento => {
+                const cartao = document.createElement("div");
+                cartao.className = "cartao-evento";
+                cartao.innerHTML = `
+                    <h3>${evento.titulo}</h3>
+                    <p>${evento.categoria} | ${evento.data} às ${evento.horario} | ${evento.local} | Vagas: ${evento.vagas > 0 ? evento.vagas : 'Esgotado'}</p>
+                    <button onclick="abrirDetalhes(${evento.id})">Ver Detalhes</button>
+                `;
+                containerLista.appendChild(cartao);
+            });
+        }
+
+        function filtrarEventos() {
+            const textoBusca = caixaPesquisa.value.toLowerCase();
+            const categoriaSelecionada = filtroCategoria.value;
+            const resultados = listaEventos.filter(evento => 
+                evento.titulo.toLowerCase().includes(textoBusca) && 
+                (categoriaSelecionada === "todos" || evento.categoria === categoriaSelecionada)
+            );
+            mostrarEventosNaTela(resultados);
+        }
+
+        function abrirDetalhes(id) {
+            eventoEscolhido = listaEventos.find(evento => evento.id === id);
+            if (!eventoEscolhido) return;
+
+            document.getElementById("texto-titulo").textContent = eventoEscolhido.titulo;
+            document.getElementById("texto-descricao").textContent = eventoEscolhido.descricao;
+            document.getElementById("texto-data").textContent = eventoEscolhido.data;
+            document.getElementById("texto-horario").textContent = eventoEscolhido.horario;
+            document.getElementById("texto-local").textContent = eventoEscolhido.local;
+            document.getElementById("texto-vagas").textContent = eventoEscolhido.vagas;
+
+            const botaoInscrever = document.getElementById("botao-ir-inscricao");
+            botaoInscrever.disabled = eventoEscolhido.vagas === 0;
+            botaoInscrever.textContent = eventoEscolhido.vagas === 0 ? "Vagas Esgotadas" : "Realizar Inscrição";
+
+            esconderTudoNaJanela();
+            telaDetalhes.classList.remove("escondido");
+            janelaFlutuante.classList.remove("escondido");
+        }
+
+        function fecharJanela() {
+            janelaFlutuante.classList.add("escondido");
+            telaFormulario.reset();
+            esconderTudoNaJanela();
+        }
+
+        function mostrarFormulario() {
+            esconderTudoNaJanela();
+            telaFormulario.classList.remove("escondido");
+        }
+
+        function enviarInscricaoDireta(eventoEnvio) {
+            eventoEnvio.preventDefault();
+            if (!eventoEscolhido || eventoEscolhido.vagas <= 0) return;
+
+            eventoEscolhido.vagas--;
+
+            esconderTudoNaJanela();
+            telaSucesso.classList.remove("escondido");
+            
+            filtrarEventos();
+        }
+
+        caixaPesquisa.addEventListener("input", filtrarEventos);
+        filtroCategoria.addEventListener("change", filtrarEventos);
+
+        mostrarEventosNaTela(listaEventos);
+    </script>
+</body>
+</html>

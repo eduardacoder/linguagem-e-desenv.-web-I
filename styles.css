@@ -9,48 +9,76 @@ body {
     color: #222;
 }
 
-.conteudo-centralizado {
+.container {
     width: 90%;
+    max-width: 1000px;
     margin: auto;
 }
 
-.cabecalho,
-.botao-principal {
+header {
     background: #593f96;
     color: white;
-}
-
-.cabecalho {
     padding: 20px;
     text-align: center;
 }
 
-.identidade-seinfo {
+.identidade {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 10px;
+    gap: 15px;
 }
 
-.identidade-seinfo img {
-    width: 120px;
-    height: 120px;
+.identidade img {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
 }
 
-.sobre-seinfo,
-.cartao-evento,
-.conteudo-modal {
+section {
     background: white;
     padding: 20px;
+    margin: 15px 0;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
 }
 
-.informacoes-seinfo,
-.area-filtros,
-.acoes-formulario {
+.filtros {
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
-    margin: 15px 0;
+    margin-bottom: 20px;
+}
+
+input,
+select,
+button {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+input,
+select {
+    flex: 1;
+    min-width: 200px;
+}
+
+button {
+    background: #593f96;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #453075;
+}
+
+button:disabled {
+    background: #ccc;
+    cursor: not-allowed;
 }
 
 .lista-eventos {
@@ -58,70 +86,67 @@ body {
     gap: 15px;
 }
 
-input,
-select,
-button {
-    padding: 10px;
+.cartao-evento {
+    border: 1px solid #ddd;
+    padding: 15px;
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: #fff;
 }
 
-button {
-    border: 0;
-}
-
-.janela-modal {
+.janela-fundo {
     position: fixed;
     inset: 0;
+    background: rgba(0, 0, 0, 0.5);
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #0008;
 }
 
-.conteudo-modal {
-    position: relative;
+.caixa-janela {
+    background: white;
+    padding: 25px;
     width: 90%;
     max-width: 500px;
+    border-radius: 8px;
+    position: relative;
 }
 
-.botao-fechar-modal {
+.botao-fechar {
     position: absolute;
     top: 10px;
     right: 15px;
+    font-size: 20px;
     cursor: pointer;
+    font-weight: bold;
 }
 
-.grupo-campo input {
+.campo {
+    margin-bottom: 12px;
+}
+
+.campo label {
     display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.campo input {
     width: 100%;
 }
 
-.oculto {
+.mensagem-sucesso {
+    background: #d4edda;
+    color: #155724;
+    padding: 15px;
+    border-radius: 4px;
+    text-align: center;
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+.escondido {
     display: none !important;
 }
-
-.mensagem {
-    background: #d4edda;
-}
-
-/*EXPLICAÇÃO DO CÓDIGO CSS:
-
-No styles.css, cada bloco seleciona elementos da página e define como eles aparecem:
-
-- `*`: aplica `box-sizing: border-box` e a fonte Arial a todos os elementos. Com `border-box`, bordas e espaçamentos são incluídos no tamanho definido.
-- `body`: remove a margem padrão, define um fundo cinza-claro e a cor do texto.
-- `.conteudo-centralizado`: deixa o conteúdo com 90% da largura e o centraliza na página.
-- `.cabecalho, .botao-principal`: aplica fundo roxo e texto branco ao cabeçalho e aos botões principais.
-- `.cabecalho`: adiciona espaço interno e centraliza o texto.
-- `.identidade-seinfo`: organiza o logo e o nome lado a lado, alinhados ao centro e separados por 10 pixels.
-- `.identidade-seinfo img`: define a largura e a altura do logo em 120 pixels.
-- `.sobre-seinfo, .cartao-evento, .conteudo-modal`: dá fundo branco e espaço interno à seção sobre, aos cartões de eventos e ao conteúdo do modal.
-- `.informacoes-seinfo, .area-filtros, .acoes-formulario`: organiza esses elementos em linhas flexíveis, com espaço entre eles e margem vertical.
-- `.lista-eventos`: organiza os cartões em uma grade com espaço de 15 pixels entre eles.
-- `input, select, button`: adiciona espaço interno aos campos, seletores e botões.
-- `button`: remove a borda padrão dos botões.
-- `.janela-modal`: cobre a tela, centraliza o conteúdo e aplica um fundo preto semitransparente.
-- `.conteudo-modal`: posiciona o conteúdo do modal e limita sua largura a 500 pixels.
-- `.botao-fechar-modal`: posiciona o botão de fechar no canto superior direito e mostra o cursor de clique.
-- `.grupo-campo input`: faz os campos do formulário ocuparem toda a largura disponível.
-- `.oculto`: esconde o elemento. `!important` faz essa regra prevalecer sobre outras regras de exibição.
-- `.mensagem-sucesso`: define o fundo verde-claro da mensagem de confirmação.*/
